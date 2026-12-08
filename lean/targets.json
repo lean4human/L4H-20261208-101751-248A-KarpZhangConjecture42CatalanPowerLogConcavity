@@ -24,6 +24,30 @@
           "value": "引理 4.1 的指数律使全为 1 的权重对应的图兰式恒为零。猜想 4.2 的这半句要求在换用对数凹权重后保证各项系数非负，把定理 4.3 的逐系数结论推广到任意非负实数移位。"
         }
       },
+      "review": {
+        "boundary_cases": "For t ≥ 0 every denominator is positive. The empty rising factorial gives a₀(t) = 1, and cancellation of the positive factor t+1 gives a₁(t) = t. Hence degrees 0 and 1 vanish as in the source expansion. The target includes μ = 0 and zero shifts. If α or β is zero the two formal products coincide. Singleton and finite supports are allowed.",
+        "correspondence": {
+          "conclusion": "The target compares zero to the degree-m coefficient of H(μ+α;x)H(μ+β;x) − H(μ;x)H(μ+α+β;x) in the ≥ direction.",
+          "correspondence": "Target.lean lines 4–6 encode equation (15), lines 9–13 encode Definition 1.1, and lines 16–24 encode the coefficient expansion of the generalized Turánian and its universal sign.",
+          "definitions": "The rising factorial evaluates ascPochhammer at t. Equation (15) contributes a_k(t) = (t)_{2k}/((t+1)_k k!). The coefficient of a product of the formal series is the Cauchy sum over k = 0,…,m, so range (m+1) counts each summand once.",
+          "hypotheses": "All entries are nonnegative and some entry is nonzero. At each k ≥ 1, h(k−1) h(k+1) ≤ h(k)^2. A zero at N forces either all entries from N onwards or all entries from 0 through N to be zero, exactly the interval-support clause of Definition 1.1. The same h occurs for all parameter values.",
+          "reviewer": "site-review-hz98eb0qsEFmYENKIFmQk5CrkLXY3QOZBdx5_bbKIO4",
+          "scope": "Dmitrii Karp and Yi Zhang proposed both clauses in the 2023 preprint. Theorem 4.3 proves the Turán inequality for positive integer shifts and the coefficient sign for their sum at most four. The registered clause covers every nonnegative real shift. The log-convex clause is separately registered by this batch. The full formal proof is credited to TrureTuring.",
+          "source_statement": "“Assume that {h_k} is log-concave (log-convex) and independent of μ. Then the function μ ↦ h(μ; x) defined in (15) is coefficient-wise log-concave (log-convex).” Conjecture 4.2, p. 8, with the logarithmic concavity assertion read using equation (2) and Definition 1.1 on pp. 1–2."
+        },
+        "dependencies": "The frozen target imports Mathlib for ascPochhammer, real arithmetic and Finset sums. TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1 supplies D5.S3.Analytic.KarpZhangCatalanPower.Result.result, whose first component takes the same sequence predicate and gives the required sign.",
+        "domains": "For every fixed sequence h : ℕ → ℝ, every nonnegative real μ, α and β, and every natural degree m, the target asserts the coefficient inequality under Definition 1.1.",
+        "evidence": {
+          "audit_sha256": "86b2b7bd85c9bbfb417c79652507ef547af132588a2fb9225b36377cd9ba1626",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5680f965d25ce030f0d3b463ca0f288e6027f81dc758db8ac62134006457a8f"
+        },
+        "nonvacuity": "The constant sequence h(k) = 1 satisfies all weight assumptions for every admissible parameter triple and degree. The indicator of k = 0 also satisfies them, including the zero-support disjunction.",
+        "preparer": "site-publication-72f07ac51baf743bf7356b43bbb48de47b1338af",
+        "reviewer": "site-review-hz98eb0qsEFmYENKIFmQk5CrkLXY3QOZBdx5_bbKIO4",
+        "source_sha256": "e841a9a29143d604b7c040dddcf0131def6e0df268238ed7117ee878d7d0cf6f",
+        "target_digest": "2b8d5f0646545a02e3afdfbbd2ee0f644c508a5c01dca7a914ada2de890659e4"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -35,7 +59,7 @@
         "revision": "72f07ac51baf743bf7356b43bbb48de47b1338af",
         "sha256": "e841a9a29143d604b7c040dddcf0131def6e0df268238ed7117ee878d7d0cf6f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b8d5f0646545a02e3afdfbbd2ee0f644c508a5c01dca7a914ada2de890659e4"
     }
   }
