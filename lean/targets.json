@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-101751-248A-KarpZhangConjecture42CatalanPowerLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a fixed real sequence $h=(h_k)_{k\\ge 0}$ and $t\\ge 0$, set\n$$\na_k(t)=\\frac{(t)_{2k}}{(t+1)_k\\,k!},\n\\qquad H(t;x)=\\sum_{k\\ge 0}h_k a_k(t)x^k,\n$$\nwhere $(t)_0=1$ and $(t)_n=\\prod_{j=0}^{n-1}(t+j)$ for $n\\ge 1$. Suppose $h$ is log-concave in the sense of Definition 1.1. Prove that for all nonnegative real $\\mu,\\alpha,\\beta$, every coefficient of $H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)$ is nonnegative. Equivalently, for every integer $m\\ge 0$,\n$$\n\\sum_{k=0}^{m} h_k h_{m-k}\n\\left[a_k(\\mu+\\alpha)a_{m-k}(\\mu+\\beta)-a_k(\\mu)a_{m-k}(\\mu+\\alpha+\\beta)\\right]\\ge 0.\n$$",
+          "title": "Karp–Zhang Conjecture 4.2 on coefficientwise log-concavity of the Catalan-power series",
+          "value": "Lemma 4.1 gives an index law and hence a zero Turánian for unit weights. Conjecture 4.2 asks for the coefficient sign after weighting by a log-concave sequence. The full clause covers all nonnegative real shifts, extending the coefficient range of Theorem 4.3."
+        },
+        "zh": {
+          "statement": "固定实数列 $h=(h_k)_{k\\ge 0}$。对 $t\\ge 0$，令\n$$\na_k(t)=\\frac{(t)_{2k}}{(t+1)_k\\,k!},\n\\qquad H(t;x)=\\sum_{k\\ge 0}h_k a_k(t)x^k,\n$$\n其中 $(t)_0=1$，且 $n\\ge 1$ 时 $(t)_n=\\prod_{j=0}^{n-1}(t+j)$。设 $h$ 满足定义 1.1 的对数凹性。证明对任意非负实数 $\\mu,\\alpha,\\beta$，形式幂级数 $H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)$ 的各项系数均非负。等价地，对每个整数 $m\\ge 0$，\n$$\n\\sum_{k=0}^{m} h_k h_{m-k}\n\\left[a_k(\\mu+\\alpha)a_{m-k}(\\mu+\\beta)-a_k(\\mu)a_{m-k}(\\mu+\\alpha+\\beta)\\right]\\ge 0.\n$$",
+          "title": "Karp–Zhang 猜想 4.2 的卡特兰幂级数逐系数对数凹性",
+          "value": "引理 4.1 的指数律使全为 1 的权重对应的图兰式恒为零。猜想 4.2 的这半句要求在换用对数凹权重后保证各项系数非负，把定理 4.3 的逐系数结论推广到任意非负实数移位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Yi Zhang"
+        ],
+        "locator": "§4, Conjecture 4.2 (log-concavity clause) and equation (15), p. 8. See §1, equation (2), p. 1 and Definition 1.1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Karp and Zhang formulate the conjecture in §4. Their Theorem 4.3 proves the coefficient sign for positive integer shifts with sum at most 4 and the Turánian inequality for positive integer shifts. The TrureTuring formalization at the cited revision proves both clauses for all nonnegative real base parameters and shifts. Its first component proves the log-concavity clause.",
+        "revision": "72f07ac51baf743bf7356b43bbb48de47b1338af",
+        "sha256": "e841a9a29143d604b7c040dddcf0131def6e0df268238ed7117ee878d7d0cf6f"
+      },
+      "state": "preparing",
+      "target_digest": "2b8d5f0646545a02e3afdfbbd2ee0f644c508a5c01dca7a914ada2de890659e4"
+    }
+  }
 }
