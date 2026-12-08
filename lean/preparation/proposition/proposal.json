@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Suppose $h$ is log-concave in the sense of Definition 1.1. Prove that for all nonnegative real $\\mu,\\alpha,\\beta$, every coefficient of $H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)$ is nonnegative.",
+      "id": "catalan-power-coefficientwise-log-concavity",
+      "lean_fragment": "∀ (h : ℕ → ℝ) (μ α β : ℝ) (m : ℕ),\n    0 ≤ μ → 0 ≤ α → 0 ≤ β →\n    KarpZhang42LogConcave.IsLogConcave h → 0 ≤ KarpZhang42LogConcave.delta h μ α β m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72f07ac51baf743bf7356b43bbb48de47b1338af",
+  "reading": {
+    "en": {
+      "contribution": "Prove nonnegativity of every formal Turán coefficient for every nonnegative real base parameter and both nonnegative real shifts under the original weight conditions.",
+      "credit": "Dmitrii Karp and Yi Zhang proposed Conjecture 4.2 in 2023. Theorem 4.3 in their paper establishes the restricted shift results. TrureTuring’s fixed Lean theorem proves both clauses, with the first component proving this one.",
+      "motivation": "The index law in Lemma 4.1 makes the Turánian vanish for unit weights. Conjecture 4.2 asks how the coefficient sign behaves when the Catalan-power series is weighted by a log-concave sequence.",
+      "statement": "For a fixed real sequence $h=(h_k)_{k\\ge 0}$ and $t\\ge 0$, set\n$$\na_k(t)=\\frac{(t)_{2k}}{(t+1)_k\\,k!},\n\\qquad H(t;x)=\\sum_{k\\ge 0}h_k a_k(t)x^k,\n$$\nwhere $(t)_0=1$ and $(t)_n=\\prod_{j=0}^{n-1}(t+j)$ for $n\\ge 1$. Suppose $h$ is log-concave in the sense of Definition 1.1. Prove that for all nonnegative real $\\mu,\\alpha,\\beta$, every coefficient of $H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)$ is nonnegative. Equivalently, for every integer $m\\ge 0$,\n$$\n\\sum_{k=0}^{m} h_k h_{m-k}\n\\left[a_k(\\mu+\\alpha)a_{m-k}(\\mu+\\beta)-a_k(\\mu)a_{m-k}(\\mu+\\alpha+\\beta)\\right]\\ge 0.\n$$",
+      "title": "Karp–Zhang Conjecture 4.2 on coefficientwise log-concavity of the Catalan-power series"
+    },
+    "zh": {
+      "contribution": "在原文的权重条件下，对任意非负实数底参数和两个非负实数移位，证明形式图兰式的每阶系数非负。",
+      "credit": "Dmitrii Karp 与 Yi Zhang 于 2023 年提出猜想 4.2，并在同篇论文的定理 4.3 给出受限移位结论。TrureTuring 固定提交中的 Lean 定理证明两个分句，其第一分量证明本题。",
+      "motivation": "引理 4.1 的指数律使单位权重对应的图兰式恒为零。猜想 4.2 问对数凹权重如何决定卡特兰幂级数的图兰式系数符号。",
+      "statement": "固定实数列 $h=(h_k)_{k\\ge 0}$。对 $t\\ge 0$，令\n$$\na_k(t)=\\frac{(t)_{2k}}{(t+1)_k\\,k!},\n\\qquad H(t;x)=\\sum_{k\\ge 0}h_k a_k(t)x^k,\n$$\n其中 $(t)_0=1$，且 $n\\ge 1$ 时 $(t)_n=\\prod_{j=0}^{n-1}(t+j)$。设 $h$ 满足定义 1.1 的对数凹性。证明对任意非负实数 $\\mu,\\alpha,\\beta$，形式幂级数 $H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)$ 的各项系数均非负。等价地，对每个整数 $m\\ge 0$，\n$$\n\\sum_{k=0}^{m} h_k h_{m-k}\n\\left[a_k(\\mu+\\alpha)a_{m-k}(\\mu+\\beta)-a_k(\\mu)a_{m-k}(\\mu+\\alpha+\\beta)\\right]\\ge 0.\n$$",
+      "title": "Karp–Zhang 猜想 4.2 的卡特兰幂级数逐系数对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-101751-248A-KarpZhangConjecture42CatalanPowerLogConcavity",
+  "review_scope": {
+    "boundary_cases": "For t ≥ 0 every denominator is positive. The empty rising factorial gives a₀(t) = 1, and cancellation of the positive factor t+1 gives a₁(t) = t. Hence degrees 0 and 1 vanish as in the source expansion. The target includes μ = 0 and zero shifts. If α or β is zero the two formal products coincide. Singleton and finite supports are allowed.",
+    "correspondence": {
+      "conclusion": "The target compares zero to the degree-m coefficient of H(μ+α;x)H(μ+β;x) − H(μ;x)H(μ+α+β;x) in the ≥ direction.",
+      "correspondence": "Target.lean lines 4–6 encode equation (15), lines 9–13 encode Definition 1.1, and lines 16–24 encode the coefficient expansion of the generalized Turánian and its universal sign.",
+      "definitions": "The rising factorial evaluates ascPochhammer at t. Equation (15) contributes a_k(t) = (t)_{2k}/((t+1)_k k!). The coefficient of a product of the formal series is the Cauchy sum over k = 0,…,m, so range (m+1) counts each summand once.",
+      "hypotheses": "All entries are nonnegative and some entry is nonzero. At each k ≥ 1, h(k−1) h(k+1) ≤ h(k)^2. A zero at N forces either all entries from N onwards or all entries from 0 through N to be zero, exactly the interval-support clause of Definition 1.1. The same h occurs for all parameter values.",
+      "reviewer": "site-review-hz98eb0qsEFmYENKIFmQk5CrkLXY3QOZBdx5_bbKIO4",
+      "scope": "Dmitrii Karp and Yi Zhang proposed both clauses in the 2023 preprint. Theorem 4.3 proves the Turán inequality for positive integer shifts and the coefficient sign for their sum at most four. The registered clause covers every nonnegative real shift. The log-convex clause is separately registered by this batch. The full formal proof is credited to TrureTuring.",
+      "source_statement": "“Assume that {h_k} is log-concave (log-convex) and independent of μ. Then the function μ ↦ h(μ; x) defined in (15) is coefficient-wise log-concave (log-convex).” Conjecture 4.2, p. 8, with the logarithmic concavity assertion read using equation (2) and Definition 1.1 on pp. 1–2."
+    },
+    "dependencies": "The frozen target imports Mathlib for ascPochhammer, real arithmetic and Finset sums. TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1 supplies D5.S3.Analytic.KarpZhangCatalanPower.Result.result, whose first component takes the same sequence predicate and gives the required sign.",
+    "domains": "For every fixed sequence h : ℕ → ℝ, every nonnegative real μ, α and β, and every natural degree m, the target asserts the coefficient inequality under Definition 1.1.",
+    "nonvacuity": "The constant sequence h(k) = 1 satisfies all weight assumptions for every admissible parameter triple and degree. The indicator of k = 0 also satisfies them, including the zero-support disjunction.",
+    "preparer": "site-publication-72f07ac51baf743bf7356b43bbb48de47b1338af",
+    "reviewer": "site-review-hz98eb0qsEFmYENKIFmQk5CrkLXY3QOZBdx5_bbKIO4",
+    "source_sha256": "e841a9a29143d604b7c040dddcf0131def6e0df268238ed7117ee878d7d0cf6f",
+    "target_digest": "2b8d5f0646545a02e3afdfbbd2ee0f644c508a5c01dca7a914ada2de890659e4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Yi Zhang"
+    ],
+    "locator": "§4, Conjecture 4.2 (log-concavity clause) and equation (15), p. 8. See §1, equation (2), p. 1 and Definition 1.1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Karp and Zhang formulate the conjecture in §4. Their Theorem 4.3 proves the coefficient sign for positive integer shifts with sum at most 4 and the Turánian inequality for positive integer shifts. The TrureTuring formalization at the cited revision proves both clauses for all nonnegative real base parameters and shifts. Its first component proves the log-concavity clause.",
+    "revision": "72f07ac51baf743bf7356b43bbb48de47b1338af",
+    "sha256": "e841a9a29143d604b7c040dddcf0131def6e0df268238ed7117ee878d7d0cf6f"
+  },
+  "source_digest": "e841a9a29143d604b7c040dddcf0131def6e0df268238ed7117ee878d7d0cf6f",
+  "sources": {
+    "README.md": {
+      "sha256": "e841a9a29143d604b7c040dddcf0131def6e0df268238ed7117ee878d7d0cf6f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The rising-factorial factor in the coefficient of equation (15). -/\nnoncomputable def KarpZhang42LogConcave.coeff (k : ℕ) (t : ℝ) : ℝ :=\n  (ascPochhammer ℝ (2 * k)).eval t /\n    ((ascPochhammer ℝ k).eval (t + 1) * (k.factorial : ℝ))\n\n/-- Log-concavity in Definition 1.1, including its interval support condition. -/\ndef KarpZhang42LogConcave.IsLogConcave (h : ℕ → ℝ) : Prop :=\n  (∀ k, 0 ≤ h k) ∧\n  (∃ k, h k ≠ 0) ∧\n  (∀ k, 1 ≤ k → h (k - 1) * h (k + 1) ≤ h k ^ 2) ∧\n  (∀ N, h N = 0 → (∀ i, h (N + i) = 0) ∨ (∀ i ≤ N, h (N - i) = 0))\n\n/-- The degree-m coefficient of the generalized Turánian. -/\nnoncomputable def KarpZhang42LogConcave.delta (h : ℕ → ℝ) (μ α β : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ Finset.range (m + 1), h k * h (m - k) *\n    (KarpZhang42LogConcave.coeff k (μ + α) * KarpZhang42LogConcave.coeff (m - k) (μ + β) -\n      KarpZhang42LogConcave.coeff k μ * KarpZhang42LogConcave.coeff (m - k) (μ + α + β))\n\n/-- The log-concavity clause of Karp and Zhang's Conjecture 4.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (h : ℕ → ℝ) (μ α β : ℝ) (m : ℕ),\n    0 ≤ μ → 0 ≤ α → 0 ≤ β →\n    KarpZhang42LogConcave.IsLogConcave h → 0 ≤ KarpZhang42LogConcave.delta h μ α β m\n",
+    "state": "preparing",
+    "target_digest": "2b8d5f0646545a02e3afdfbbd2ee0f644c508a5c01dca7a914ada2de890659e4"
+  },
+  "target_id": "proposition"
+}

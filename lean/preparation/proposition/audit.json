@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For t ≥ 0 every denominator is positive. The empty rising factorial gives a₀(t) = 1, and cancellation of the positive factor t+1 gives a₁(t) = t. Hence degrees 0 and 1 vanish as in the source expansion. The target includes μ = 0 and zero shifts. If α or β is zero the two formal products coincide. Singleton and finite supports are allowed.",
+      "clause": "catalan-power-coefficientwise-log-concavity",
+      "conclusion": "The target compares zero to the degree-m coefficient of H(μ+α;x)H(μ+β;x) − H(μ;x)H(μ+α+β;x) in the ≥ direction.",
+      "definitions": "The rising factorial evaluates ascPochhammer at t. Equation (15) contributes a_k(t) = (t)_{2k}/((t+1)_k k!). The coefficient of a product of the formal series is the Cauchy sum over k = 0,…,m, so range (m+1) counts each summand once.",
+      "dependencies": "The frozen target imports Mathlib for ascPochhammer, real arithmetic and Finset sums. TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1 supplies D5.S3.Analytic.KarpZhangCatalanPower.Result.result, whose first component takes the same sequence predicate and gives the required sign.",
+      "hypotheses": "All entries are nonnegative and some entry is nonzero. At each k ≥ 1, h(k−1) h(k+1) ≤ h(k)^2. A zero at N forces either all entries from N onwards or all entries from 0 through N to be zero, exactly the interval-support clause of Definition 1.1. The same h occurs for all parameter values.",
+      "nonvacuity": "The constant sequence h(k) = 1 satisfies all weight assumptions for every admissible parameter triple and degree. The indicator of k = 0 also satisfies them, including the zero-support disjunction.",
+      "quantifiers": "For every fixed sequence h : ℕ → ℝ, every nonnegative real μ, α and β, and every natural degree m, the target asserts the coefficient inequality under Definition 1.1.",
+      "scope_and_credit": "Dmitrii Karp and Yi Zhang proposed both clauses in the 2023 preprint. Theorem 4.3 proves the Turán inequality for positive integer shifts and the coefficient sign for their sum at most four. The registered clause covers every nonnegative real shift. The log-convex clause is separately registered by this batch. The full formal proof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5680f965d25ce030f0d3b463ca0f288e6027f81dc758db8ac62134006457a8f",
+  "repository": "lean4human/L4H-20261208-101751-248A-KarpZhangConjecture42CatalanPowerLogConcavity",
+  "reviewer_operation": "site-review-hz98eb0qsEFmYENKIFmQk5CrkLXY3QOZBdx5_bbKIO4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v3 manuscript gives the exact same coefficient family in (15), the full parameter domain and sign convention around (2), and the weight conditions in Definition 1.1. Their finite Cauchy coefficient gives the target in every degree. Both published language versions and the frozen repository manuscript describe this entire log-concavity clause. The v1 preprint already states it as Conjecture 4.2, supporting the 2023 attribution.",
+  "source_digest": "e841a9a29143d604b7c040dddcf0131def6e0df268238ed7117ee878d7d0cf6f",
+  "target_id": "proposition"
+}
